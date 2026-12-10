@@ -1,4 +1,4 @@
-name: pr2_cicd
+name: pr2_cicd_parallel
 
 on:
   workflow_dispatch:
