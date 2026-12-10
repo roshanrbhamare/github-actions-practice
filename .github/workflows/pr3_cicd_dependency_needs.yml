@@ -1,0 +1,37 @@
+name: pr2_cicd_parallel
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+
+  code:
+    runs-on: ubuntu-slim
+    steps:
+      - name: CLoning code
+        run: echo "Code"
+        
+  build:
+    needs: code
+    runs-on: ubuntu-slim
+    steps:
+      - name: Building code
+        run: echo "Building using docker"
+        
+  test:
+    needs: build
+    runs-on: ubuntu-slim
+    steps:
+      - name: Testing code
+        run: echo "Testing"
+        
+  deploy:
+    needs: [build,test]
+    runs-on: ubuntu-slim
+    steps:
+      - name: Deploying code
+        run: echo "Deploy"
+
+
+  
