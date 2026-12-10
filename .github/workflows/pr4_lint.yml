@@ -1,0 +1,36 @@
+# what is the goal of your workflow
+# goal: whenever someone changes the python code
+# the linter will check if the syntax, format, indentation (linting) is correct or not
+
+name: pr4_autoLinter
+
+on:
+  push:
+    paths: "**/*.py"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+      # github actions for code clone
+        uses: actions/checkout@v7
+
+      # multiple run commands not allowed
+      # - name: Run Ruff linter
+      #   run: pip install ruff
+      #   run: ruff check .
+      #   run: ruff check --fix .
+      #   run: ruff format .
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Run Ruff linter
+        run: ruff check .
+
+      - name: Fix linting issues
+        run: ruff check --fix .
+
+      - name: Format Python code
+        run: ruff format .
