@@ -1,12 +1,17 @@
+# workflow name
 name: pr1_hello
 
+# when to trigger
 on:
   workflow_dispatch:
 
+# jobs to do
 jobs:
-
+  # inside jobs , write job
   job1:
+  # where to run this job
     runs-on: ubuntu-slim
+    # what steps are taken to run
     steps:
       - name: Hi devops community
         run: echo "Hello Dosto"
