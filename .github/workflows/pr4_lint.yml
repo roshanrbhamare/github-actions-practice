@@ -26,11 +26,14 @@ jobs:
       - name: Install Ruff
         run: pip install ruff
 
-      - name: Run Ruff linter
-        run: ruff check .
-
       - name: Fix linting issues
         run: ruff check --fix .
 
       - name: Format Python code
         run: ruff format .
+
+      - name: Verify linting
+        run: ruff check .
+
+      - name: Verify formatting
+        run: ruff format --check .
