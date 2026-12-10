@@ -1,4 +1,4 @@
-name: pr2_cicd_parallel
+name: pr3_cicd_dependency_needs
 
 on:
   workflow_dispatch:
