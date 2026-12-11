@@ -34,7 +34,7 @@ jobs:
           context: ./devboard/backend
           file: ./devboard/backend/Dockerfile
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard_github_actions:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard_back_github_actions:latest
 
 
           
