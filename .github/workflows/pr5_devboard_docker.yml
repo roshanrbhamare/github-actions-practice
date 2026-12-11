@@ -1,0 +1,40 @@
+name: pr5_devboard_docker
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+  # in one only clone, build and push since ephermal server
+  build_and_push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v7
+
+      - name: going into devboard folder
+        run: cd devboard
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # - name: Build and push
+      #   uses: docker/build-push-action@v7
+      #   with:
+      #     context: .
+      #     push: true
+      #     tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard_github_actions:latest
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./devboard/backend
+          file: ./devboard/backend/Dockerfile
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard_back_github_actions:latest
+
+
+          
