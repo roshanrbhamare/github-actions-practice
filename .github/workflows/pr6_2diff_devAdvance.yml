@@ -1,0 +1,52 @@
+name: pr6_2diff_devAdvance
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+
+  frontend_lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v7
+
+     # imp
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ./devboard_advanced/devboard/frontend/package-lock.json
+
+      - name: installing package
+        run: npm ci
+        working-directory: ./devboard_advanced/devboard/frontend
+     
+      - name: code linting
+        run: npm run lint
+        working-directory: ./devboard_advanced/devboard/frontend
+
+  backend_lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v7
+     
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          # Reads the Go version directly from your go.mod file
+          go-version-file: ./devboard_advanced/devboard/backend/go.mod
+          cache: true
+          cache-dependency-path: ./devboard_advanced/devboard/backend/go.sum
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          working-directory: ./devboard_advanced/devboard/backend
+
+  
+        
