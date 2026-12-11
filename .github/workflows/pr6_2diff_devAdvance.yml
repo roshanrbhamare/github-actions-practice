@@ -28,6 +28,26 @@ jobs:
         run: npm run lint
         working-directory: ./devboard_advanced/devboard/frontend
 
+  frontend_build_push:
+    needs: frontend_lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: ./devboard_advanced/devboard/frontend
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-advanced-frontend:latest
+
   backend_lint:
     runs-on: ubuntu-latest
     steps:
@@ -48,5 +68,23 @@ jobs:
           version: latest
           working-directory: ./devboard_advanced/devboard/backend
 
-  
+  backend_build_push:
+    needs: backend_lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: ./devboard_advanced/devboard/backend
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-advanced-backend:latest
         
